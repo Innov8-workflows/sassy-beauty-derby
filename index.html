@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sassy Beauty Collective | Modern Luxurious Beauty Salon | Derby</title>
+    <meta name="description" content="Sassy Beauty Collective - A modern luxurious beauty salon in Derby offering a wide range of treatments. 347 Duffield Road. Call 07476 336935.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#C9A96E;--primary-dark:#A88B52;--secondary:#2C2C2C;--accent:#E8D5B5;--dark:#1A1A1A;--light:#FAF7F2;--white:#FFF;--grey:#6B6B6B;--blush:#F5EFE6}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Montserrat',sans-serif;color:var(--dark);line-height:1.6}
+        h1,h2,h3{font-family:'Playfair Display',serif}
+        nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(26,26,26,.95);backdrop-filter:blur(10px);padding:.8rem 2rem;display:flex;align-items:center;justify-content:space-between}
+        .nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--primary);text-decoration:none}
+        .nav-links{display:flex;gap:2rem;list-style:none}
+        .nav-links a{text-decoration:none;color:rgba(255,255,255,.8);font-weight:500;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;transition:color .3s}
+        .nav-links a:hover{color:var(--primary)}
+        .nav-cta{background:var(--primary);color:var(--dark)!important;padding:.6rem 1.4rem;border-radius:0;letter-spacing:1.5px;font-size:.75rem}
+        .hero{min-height:100vh;background:linear-gradient(135deg,var(--dark) 0%,#2C2420 50%,var(--secondary) 100%);display:flex;align-items:center;padding:7rem 2rem 4rem;color:white;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(201,169,110,.1) 0%,transparent 70%);top:-10%;right:-5%;border-radius:50%}
+        .hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+        .hero h1{font-size:3.2rem;line-height:1.1;margin-bottom:1rem}.hero h1 span{color:var(--primary)}
+        .hero-sub{font-size:1.1rem;opacity:.8;margin-bottom:2rem;max-width:480px}
+        .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2.5rem;font-weight:600;text-decoration:none;transition:all .3s;border:none;cursor:pointer;font-size:.85rem;letter-spacing:1px;text-transform:uppercase}
+        .btn-gold{background:var(--primary);color:var(--dark)}
+        .btn-gold:hover{background:var(--accent)}
+        .btn-ghost{border:1px solid rgba(255,255,255,.3);color:white;background:transparent}
+        .btn-ghost:hover{background:rgba(255,255,255,.1)}
+        .hero-card{background:rgba(255,255,255,.05);border:1px solid rgba(201,169,110,.2);border-radius:4px;padding:2.5rem;text-align:center;backdrop-filter:blur(10px)}
+        .hero-logo{width:120px;height:120px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-size:3rem}
+        .hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(201,169,110,.15);color:var(--primary);padding:.4rem 1rem;border-radius:2px;font-size:.8rem;font-weight:600;letter-spacing:.5px;margin-top:1rem}
+        .services{padding:6rem 2rem;background:var(--white)}
+        .section-header{text-align:center;max-width:600px;margin:0 auto 4rem}
+        .section-header h2{font-size:2.5rem;margin-bottom:.6rem}.section-header p{color:var(--grey);font-size:1.05rem}
+        .services-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+        .service-card{background:var(--light);border-radius:4px;padding:2.5rem 2rem;text-align:center;transition:transform .3s,box-shadow .3s;border:1px solid transparent}
+        .service-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,.06);border-color:var(--primary)}
+        .service-icon{width:70px;height:70px;background:var(--dark);border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+        .service-card h3{font-size:1.2rem;margin-bottom:.5rem}.service-card p{color:var(--grey);font-size:.93rem}
+        .about{padding:6rem 2rem;background:var(--dark);color:white}
+        .about .section-header h2{color:white}.about .section-header p{color:rgba(255,255,255,.6)}
+        .about-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+        .about-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:2rem;text-align:center}
+        .about-card h3{font-size:1.1rem;margin-bottom:.5rem;color:var(--primary)}.about-card p{font-size:.9rem;opacity:.7}
+        .reviews{padding:6rem 2rem;background:var(--light)}
+        .reviews-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+        .review-card{background:white;border-radius:4px;padding:2rem;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+        .review-card::before{content:'\201C';font-size:4rem;color:var(--primary);opacity:.2;position:absolute;top:.5rem;left:1.2rem;font-family:serif}
+        .review-stars{color:var(--primary);margin-bottom:.8rem;font-size:1.1rem}
+        .review-text{color:var(--grey);font-size:.93rem;margin-bottom:1rem;font-style:italic}.reviewer{font-weight:600;font-size:.88rem}.reviewer span{color:var(--grey);font-weight:400}
+        .contact{padding:6rem 2rem;background:var(--secondary);color:white}
+        .contact .section-header h2{color:white}.contact .section-header p{color:rgba(255,255,255,.6)}
+        .contact-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+        .contact-info{display:flex;flex-direction:column;gap:1.5rem}
+        .contact-item{display:flex;align-items:center;gap:1rem}
+        .contact-icon{width:48px;height:48px;background:var(--primary);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;color:var(--dark)}
+        .contact-item h4{font-size:.82rem;opacity:.5;margin-bottom:.1rem;font-weight:400}.contact-item p{font-size:1rem;font-weight:500}
+        .contact-item a{color:white;text-decoration:none}.contact-item a:hover{color:var(--primary)}
+        .contact-map{background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;min-height:280px}
+        .contact-map iframe{width:100%;height:100%;border:0}
+        footer{background:#0D0D0D;color:rgba(255,255,255,.3);padding:2rem;text-align:center;font-size:.85rem}
+        footer a{color:var(--primary);text-decoration:none}
+        .mobile-menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:white}
+        @media(max-width:768px){.nav-links{display:none}.mobile-menu-btn{display:block}.hero-inner{grid-template-columns:1fr;text-align:center}.hero h1{font-size:2.4rem}.hero-sub{margin:0 auto 2rem}.hero-btns{justify-content:center}.services-grid,.reviews-grid,.about-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<nav>
+    <a href="#" class="nav-brand">Sassy Beauty</a>
+    <ul class="nav-links">
+        <li><a href="#services">Treatments</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="tel:07476336935" class="nav-cta">Book Now</a></li>
+    </ul>
+    <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">&#9776;</button>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div>
+            <h1>Modern <span>Luxurious</span> Beauty</h1>
+            <p class="hero-sub">A wide range of beauty treatments in our stylish salon on Duffield Road, Derby. From lashes to nails, waxing to facials &mdash; we've got you covered.</p>
+            <div class="hero-btns">
+                <a href="tel:07476336935" class="btn btn-gold">&#128222; 07476 336935</a>
+                <a href="#services" class="btn btn-ghost">Our Treatments</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <div class="hero-logo">&#128133;</div>
+            <h3 style="font-size:1.4rem;">Sassy Beauty Collective</h3>
+            <p style="opacity:.7;margin-top:.3rem;">347 Duffield Road, Derby</p>
+            <div style="color:var(--primary);margin-top:.8rem;font-size:1.2rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="hero-badge">&#10003; 100% Recommended on Facebook</div>
+        </div>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <div class="section-header"><h2>Our Treatments</h2><p>A wide range of beauty services to leave you feeling fabulous.</p></div>
+    <div class="services-grid">
+        <div class="service-card"><div class="service-icon">&#128133;</div><h3>Nails</h3><p>Gel nails, acrylics, BIAB, manicures and pedicures. On-trend colours and designs.</p></div>
+        <div class="service-card"><div class="service-icon">&#128065;</div><h3>Lashes &amp; Brows</h3><p>Lash extensions, lash lifts, brow lamination, tinting and shaping. Frame your face beautifully.</p></div>
+        <div class="service-card"><div class="service-icon">&#127807;</div><h3>Waxing</h3><p>Full body waxing services. Quick, professional and as comfortable as possible.</p></div>
+        <div class="service-card"><div class="service-icon">&#10024;</div><h3>Facials</h3><p>Relaxing and rejuvenating facials tailored to your skin type. Glow from the inside out.</p></div>
+        <div class="service-card"><div class="service-icon">&#128171;</div><h3>Tanning</h3><p>Professional spray tans for a natural, streak-free golden glow all year round.</p></div>
+        <div class="service-card"><div class="service-icon">&#128156;</div><h3>Pamper Packages</h3><p>Combine your favourite treatments for the ultimate pamper experience. Perfect for special occasions.</p></div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-header"><h2>The Sassy Experience</h2><p>Why our clients keep coming back.</p></div>
+    <div class="about-grid">
+        <div class="about-card"><h3>Modern Salon</h3><p>Stylish, luxurious environment designed for your comfort and relaxation.</p></div>
+        <div class="about-card"><h3>Qualified Therapists</h3><p>Experienced beauty professionals delivering exceptional results every visit.</p></div>
+        <div class="about-card"><h3>Wide Range</h3><p>From nails to facials, lashes to waxing &mdash; everything you need under one roof.</p></div>
+    </div>
+</section>
+
+<section class="reviews" id="reviews">
+    <div class="section-header"><h2>Client Love</h2><p>100% recommended on Facebook. Here's what our clients say.</p></div>
+    <div class="reviews-grid">
+        <div class="review-card"><div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">"Absolutely love Sassy Beauty! The salon is gorgeous, the staff are lovely and my nails always look incredible. My go-to salon in Derby."</p><div class="reviewer">Happy Client <span>&bull; Facebook</span></div></div>
+        <div class="review-card"><div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">"Best lash extensions I've ever had! So natural looking and they last for weeks. The salon is beautiful and so welcoming."</p><div class="reviewer">Regular Client <span>&bull; Facebook</span></div></div>
+        <div class="review-card"><div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="review-text">"Had a pamper package for my birthday and it was amazing. Felt so relaxed and looked fabulous afterwards. Can't recommend enough!"</p><div class="reviewer">Loyal Customer <span>&bull; Facebook</span></div></div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-header"><h2>Book Your Appointment</h2><p>Call or message to book your next treatment.</p></div>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <div class="contact-item"><div class="contact-icon">&#128222;</div><div><h4>Phone</h4><p><a href="tel:07476336935">07476 336935</a></p></div></div>
+            <div class="contact-item"><div class="contact-icon">&#128205;</div><div><h4>Address</h4><p>347 Duffield Road, Derby</p></div></div>
+            <div class="contact-item"><div class="contact-icon">&#128216;</div><div><h4>Facebook</h4><p><a href="https://www.facebook.com/sassybeautyderby" target="_blank">Sassy Beauty Collective Derby</a></p></div></div>
+        </div>
+        <div class="contact-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2414!2d-1.48!3d52.94!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sDuffield+Road%2C+Derby!5e0!3m2!1sen!2suk!4v1" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Sassy Beauty Collective &bull; Modern Luxurious Beauty Salon &bull; Derby</p>
+    <p style="margin-top:.4rem;">Website by <a href="https://innov8workflows.co.uk" target="_blank">Innov8 Workflows</a></p>
+</footer>
+</body>
+</html>
